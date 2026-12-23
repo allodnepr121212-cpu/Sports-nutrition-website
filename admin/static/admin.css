@@ -1,4 +1,3 @@
-/* Адмінка SETPOINT. Кольори ті самі, що на вітрині, але файл окремий: style.css не змінюється */
 :root { --bg: #f7f8f4; --surface: #eceee7; --ink: #141614; --muted: #5f645b; --line: #d3d7cb; --accent: #d2fa38; --bad: #a3260f; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
