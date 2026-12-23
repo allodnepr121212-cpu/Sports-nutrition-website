@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Товар — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap product-page" id="productPage">
+      <p class="muted" style="padding:80px 0">Завантаження товару…</p>
+    </section>
+    <section class="wrap reviews" id="reviews" hidden>
+      <div class="reviews__head">
+        <div>
+          <p class="eyebrow">Відгуки покупців</p>
+          <h2>Що кажуть покупці.</h2>
+        </div>
+        <div class="reviews__summary" id="reviewsSummary"></div>
+      </div>
+      <div class="reviews__grid">
+        <form class="review-form" id="reviewForm" novalidate>
+          <h3>Залишити відгук</h3>
+          <div class="stars-input" role="radiogroup" aria-label="Оцінка">
+            <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 — відмінно">★</label>
+            <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 — добре">★</label>
+            <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 — нормально">★</label>
+            <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 — погано">★</label>
+            <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 — дуже погано">★</label>
+          </div>
+          <input name="author" placeholder="Ваше ім'я" maxlength="60" required autocomplete="given-name">
+          <textarea name="text" rows="4" placeholder="Як вам товар? Смак, розчинність, результат…" maxlength="1000" required></textarea>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--accent" type="submit">Опублікувати відгук <span class="arrow">↗</span></button>
+          <p class="form-msg" id="reviewMsg" role="status"></p>
+        </form>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="relatedSection" hidden>
+      <div class="section__head"><h2>Вам також сподобається</h2><a href="{{ url_for('pages.show', page='catalog') }}">Усі товари ↗</a></div>
+      <div class="products products--compact" id="related"></div>
+    </section>
+  </main>
+{% endblock %}

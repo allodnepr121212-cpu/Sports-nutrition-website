@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Каталог — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap page">
+      <div class="catalog__intro">
+        <div>
+          <p class="eyebrow">Асортимент SETPOINT</p>
+          <h1>Ваша робота. Наші формули.</h1>
+        </div>
+        <p><span data-count>8</span> формул для вашої щоденної роботи</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <div class="toolbar__tools">
+          <label class="catalog-search">
+            <svg width="17" height="17" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7.8" cy="7.8" r="6.3"/><path d="M12.5 12.5 18 18" stroke-linecap="round"/></svg>
+            <input type="search" id="catalogSearch" placeholder="Знайти товар…" aria-label="Пошук у каталозі">
+          </label>
+          <label class="sort">
+            <span class="sort__label">Сортувати</span>
+            <select id="sort" aria-label="Сортування товарів">
+              <option value="popular">Популярні</option>
+              <option value="price-asc">Спочатку дешевші</option>
+              <option value="price-desc">Спочатку дорожчі</option>
+              <option value="name">За назвою</option>
+            </select>
+            <svg class="sort__chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </label>
+        </div>
+      </div>
+      <p class="search-note" id="searchNote" hidden></p>
+      <div class="products products--compact" data-products data-catalog></div>
+      <div class="guarantees">
+        <span>Гарантія повернення коштів протягом 30 днів</span>
+        <span>Безпечна оплата · Visa, Mastercard, Apple Pay</span>
+      </div>
+    </section>
+  </main>
+{% endblock %}

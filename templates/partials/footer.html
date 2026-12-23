@@ -1,0 +1,22 @@
+{# Підвал сайту #}
+  <footer class="footer wrap">
+    <div class="footer__top">
+      <div class="footer__contact">
+        <a href="mailto:hello@setpointnutrition.com">hello@setpointnutrition.com ↗</a>
+        <span>+380 (512) 555-0148 · Пн–Пт, 9:00–17:00 CT · Dnipro, Ukraine</span>
+      </div>
+      <nav class="footer__links" aria-label="Корисні посилання">
+        <a href="{{ url_for('pages.show', page='catalog') }}">Усі товари</a>
+        <a href="{{ url_for('pages.show', page='delivery') }}#delivery">Доставка та повернення</a>
+        <a href="{{ url_for('pages.show', page='delivery') }}#faq">Часті питання</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </div>
+    <div class="footer__line"></div>
+    <div class="footer__legal">
+      <span>© 2026 Setpoint Nutrition. Усі права захищені.</span>
+      <span>Політика конфіденційності · Умови користування · Доступність</span>
+      <span>Visa · Mastercard · Apple Pay</span>
+    </div>
+    <p class="footer__note">Дієтичні добавки не замінюють різноманітного, збалансованого харчування та здорового способу життя. Перед застосуванням проконсультуйтеся з лікарем, якщо ви вагітні, годуєте грудьми, приймаєте ліки або маєте захворювання.</p>
+  </footer>

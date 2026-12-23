@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Наш стандарт — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap standard">
+      <div class="standard__intro">
+        <div>
+          <p class="eyebrow">Стандарт SETPOINT</p>
+          <h1>Високі стандарти.<br>Жодних компромісів.</h1>
+        </div>
+      </div>
+      <div class="principles">
+        <article class="principle">
+          <span class="principle__num">01</span>
+          <h3>Докази, не реклама.</h3>
+          <p>Справді потрібні складові у корисних дозах. Кожна формула починається з опублікованих досліджень, а не останньої моди.</p>
+        </article>
+        <article class="principle">
+          <span class="principle__num">02</span>
+          <h3>Перевірено. Потім перевірено знову.</h3>
+          <p>Незалежні лабораторні перевірки ідентичності, чистоти та важких металів. Знайдіть свою партію та перегляньте результати самостійно.</p>
+        </article>
+        <article class="principle">
+          <span class="principle__num">03</span>
+          <h3>Етикетка — це формула.</h3>
+          <p>Кожен складник. Кожне дозування. Жодних сумішей із прихованим складом чи зайвих добавок.</p>
+        </article>
+      </div>
+      <figure class="testimonial">
+        <div class="media " data-label="Maya Ellis"><img src="{{ url_for('static', filename='img/athlete.png') }}" alt="Maya Ellis"></div>
+        <div class="testimonial__body">
+          <p class="eyebrow">Для тих, хто не пропускає тренувань</p>
+          <blockquote>«Мені не потрібна складна система. Мені потрібне те, на що можна покластися. Щодня».</blockquote>
+          <figcaption class="testimonial__author">
+            <strong>Maya Ellis</strong>
+            <span>бігунка на 400 м та тренер з силової підготовки · спортсменка SETPOINT</span>
+          </figcaption>
+        </div>
+      </figure>
+    </section>
+  </main>
+{% endblock %}

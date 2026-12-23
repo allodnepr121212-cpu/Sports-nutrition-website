@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% endblock %} | SETPOINT адмін</title>
+  <link rel="stylesheet" href="{{ url_for('admin.static', filename='admin.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="{{ url_for('admin.product_list') }}">SETPOINT <span>адмін</span></a>
+    {% if g.admin %}
+    <nav>
+      <a href="{{ url_for('admin.product_list') }}">Товари</a>
+      <a href="/" target="_blank" rel="noopener">Вітрина</a>
+    </nav>
+    <form method="post" action="{{ url_for('admin.logout') }}" class="who">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <span>{{ g.admin.name }}</span>
+      <button class="link">Вийти</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="messages" role="alert">
+      {% for kind, message in messages %}<p class="msg msg--{{ kind }}">{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

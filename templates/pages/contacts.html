@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Контакти — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap contacts">
+      <div class="contacts__top">
+        <div class="contacts__invite">
+          <p class="eyebrow">Контакти SETPOINT</p>
+          <h1>Поговорімо<br>про товари.</h1>
+          <p>Питання про формулу, замовлення чи наступний тренувальний блок? Реальні люди. Прості відповіді.</p>
+        </div>
+        <div class="contacts__info">
+          <div class="contacts__email">
+            <span class="label">Напишіть нам</span>
+            <a href="mailto:hello@setpointnutrition.com">hello@setpointnutrition.com ↗</a>
+          </div>
+          <div class="contacts__row">
+            <div>
+              <span class="label">Зателефонуйте</span>
+              <a href="tel:+380512555014" style="font-size:21px">+380 (512) 555-0148</a>
+            </div>
+            <div>
+              <span class="label">Ми на зв’язку</span>
+              <span style="font-size:16px">Пн–Пт, 9:00–17:00 CT</span>
+              <span class="muted" style="font-size:13px">Dnipro, Ukraine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="support" id="support">
+        <a href="{{ url_for('pages.show', page='delivery') }}#delivery"><span>Доставка та повернення</span><span>↗</span></a>
+        <a href="{{ url_for('pages.show', page='delivery') }}#tracking"><span>Слідкувати за замовленням</span><span>↗</span></a>
+        <a href="{{ url_for('pages.show', page='delivery') }}#faq"><span>Часті питання</span><span>↗</span></a>
+      </div>
+      <section class="subscribe">
+        <div>
+          <h2>Краща підтримка. Кращий результат.</h2>
+          <p>Тренувальні поради, нові формули та знижка 10% на перше замовлення.</p>
+        </div>
+        <form data-subscribe novalidate>
+          <div class="subscribe__field">
+            <input type="email" name="email" placeholder="Ваш e-mail" required aria-label="Ваш e-mail">
+            <button class="btn btn--accent" type="submit">Підписатися <span class="arrow">↗</span></button>
+          </div>
+          <small>Підписуючись, ви погоджуєтеся з нашою Політикою конфіденційності. Відписатися можна в будь-який час.</small>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+{% endblock %}

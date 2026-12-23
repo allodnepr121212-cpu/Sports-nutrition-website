@@ -1,0 +1,28 @@
+{# Каркас усіх сторінок вітрини. Сторінка заповнює лише блоки title, description і content #}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>{% block title %}SETPOINT{% endblock %}</title>
+  <meta name="description" content="{% block description %}SETPOINT — протеїн, креатин та щоденна підтримка. Формули на основі доказів, перевірені партії, відкритий склад.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+{% block content %}{% endblock %}
+
+  {% include "partials/footer.html" %}
+
+  {% include "partials/cart.html" %}
+
+  <script src="{{ url_for('static', filename='js/products.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cities.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

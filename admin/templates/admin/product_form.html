@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ product.name if product else 'Новий товар' }}{% endblock %}
+
+{# Числа з бази форматуємо, а введене з помилкою показуємо як було #}
+{% macro value(v) %}{{ v|num if v is number else (v or '') }}{% endmacro %}
+
+{% macro variant_row(v) %}
+<tr>
+  <td data-label="На вітрині" class="center"><input type="radio" name="v_default" value="{{ v.key }}" aria-label="Продавати на вітрині" {{ 'checked' if v.is_default }}></td>
+  <td data-label="Смак"><input type="hidden" name="v_key" value="{{ v.key }}"><input name="v_flavor" value="{{ v.flavor or '' }}" maxlength="60" placeholder="Шоколад" aria-label="Смак"></td>
+  <td data-label="Фасування"><input name="v_pack" value="{{ v.pack or '' }}" maxlength="60" placeholder="900 г" aria-label="Фасування" required></td>
+  <td data-label="SKU"><input name="v_sku" value="{{ v.sku or '' }}" maxlength="40" placeholder="автоматично" aria-label="SKU"></td>
+  <td data-label="Ціна, ₴"><input name="v_price" value="{{ value(v.price) }}" inputmode="decimal" aria-label="Ціна" required></td>
+  <td data-label="Стара ціна, ₴"><input name="v_old_price" value="{{ value(v.old_price) }}" inputmode="decimal" aria-label="Стара ціна"></td>
+  <td data-label="Залишок, шт"><input name="v_stock" value="{{ value(v.stock) }}" inputmode="numeric" placeholder="без обліку" aria-label="Залишок"></td>
+  <td><button type="button" class="link" data-remove>Прибрати</button></td>
+</tr>
+{% endmacro %}
+
+{% block content %}
+<p><a class="link" href="{{ url_for('admin.product_list') }}">До списку товарів</a></p>
+<div class="head">
+  <h1>{{ product.name if product else 'Новий товар' }}</h1>
+  {% if product and product.is_active and not bundle %}<a class="btn" href="/product.html?id={{ product.id }}" target="_blank" rel="noopener">Відкрити на вітрині</a>{% endif %}
+</div>
+{% if bundle %}<p class="msg msg--note">Сторінка «Набори» має текст і ціну, записані просто в bundles.html. Зміни звідси потраплять у кошик, пошук і замовлення, а на самій сторінці ціну треба виправити окремо.</p>{% endif %}
+
+<form method="post" enctype="multipart/form-data" id="productForm">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+  <section class="card">
+    <h2>Основне</h2>
+    <div class="grid">
+      <label class="wide">Назва<input name="name" value="{{ form.name or '' }}" maxlength="120" required></label>
+      <label>Бренд<input name="brand" value="{{ form.brand or '' }}" maxlength="60" required></label>
+      <label>Категорія
+        <select name="category_id" required>
+          <option value="">Оберіть</option>
+          {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if c.id|string == form.category_id|string }}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="full">Опис<textarea name="description" rows="4" maxlength="3000">{{ form.description or '' }}</textarea></label>
+      <label class="full">Як приймати<textarea name="usage" rows="2" maxlength="1000">{{ form.usage or '' }}</textarea></label>
+    </div>
+    <label class="check"><input type="checkbox" name="is_active" value="1" {{ 'checked' if form.is_active }}> Показувати на вітрині</label>
+  </section>
+
+  <section class="card">
+    <h2>Варіанти</h2>
+    <p class="muted">На вітрині продається позначений варіант. Порожній залишок означає «без обліку», 0 означає «немає в наявності».</p>
+    <table class="variants">
+      <thead><tr><th>На вітрині</th><th>Смак</th><th>Фасування</th><th>SKU</th><th>Ціна, ₴</th><th>Стара ціна, ₴</th><th>Залишок, шт</th><th></th></tr></thead>
+      <tbody id="variants">{% for v in variants %}{{ variant_row(v) }}{% endfor %}</tbody>
+    </table>
+    <button type="button" class="btn" id="addVariant">Додати варіант</button>
+    <template id="variantTemplate">{{ variant_row({'key': 'KEY'}) }}</template>
+  </section>
+
+  <section class="card">
+    <h2>Харчова цінність</h2>
+    <div class="grid grid--five">
+      <label>Порція<input name="serving" value="{{ form.serving or '' }}" maxlength="40" placeholder="30 г"></label>
+      {% for key, label, unit in macros %}
+      <label>{{ label }}, {{ unit }}<input name="{{ key }}" value="{{ value(form[key]) }}" inputmode="decimal"></label>
+      {% endfor %}
+    </div>
+    <label>Інші рядки складу, кожен з нового рядка<textarea name="extra" rows="4" placeholder="Кофеїн: 200 мг">{{ form.extra or '' }}</textarea></label>
+  </section>
+
+  <section class="card">
+    <h2>Фото</h2>
+    <div class="photo">
+      <img id="preview" src="{{ '/' ~ product.image if product and product.image else '' }}" alt="Фото товару" {{ 'hidden' if not (product and product.image) }}>
+      <label>{{ 'Замінити фото' if product and product.image else 'Вибрати фото' }}
+        <input type="file" name="photo" id="photo" accept=".png,.jpg,.jpeg,.webp">
+        <span class="muted" id="photoNote">PNG, JPG, JPEG або WEBP, до 5 МБ</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Картка в каталозі</h2>
+    <div class="grid">
+      <label class="half">Перший рядок<input name="spec1" value="{{ form.spec1 or '' }}" maxlength="120" placeholder="Порожнє поле заповниться з КБЖВ"></label>
+      <label class="half">Другий рядок<input name="spec2" value="{{ form.spec2 or '' }}" maxlength="120" placeholder="Порожнє поле заповниться з варіанта"></label>
+      <label class="wide">Слова для пошуку<input name="keywords" value="{{ form.keywords or '' }}" maxlength="300" placeholder="whey протеїн білок"></label>
+      <label class="wide">Популярність (більше число ставить товар вище)<input name="popularity" value="{{ value(form.popularity) }}" inputmode="numeric" placeholder="0"></label>
+    </div>
+  </section>
+
+  <div class="save"><button class="btn btn--accent">{{ 'Зберегти зміни' if product else 'Створити товар' }}</button></div>
+</form>
+<script src="{{ url_for('admin.static', filename='admin.js') }}"></script>
+{% endblock %}

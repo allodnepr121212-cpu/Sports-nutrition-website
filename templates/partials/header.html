@@ -1,0 +1,35 @@
+{# Шапка: логотип, меню, пошук, іконки. Пункти меню задано в pages.py #}
+  <div class="topbar">Безкоштовна доставка для замовлень від 3 000 ₴</div>
+  <header class="header">
+    <div class="wrap header__inner">
+      <a href="{{ url_for('pages.show', page='index') }}" class="brand" aria-label="SETPOINT — на головну">
+        <img data-icon class="brand__mark" src="{{ url_for('static', filename='img/logo-mark.svg') }}" width="30" height="30" alt="" onerror="this.nextElementSibling.removeAttribute(&quot;hidden&quot;);this.remove()"><svg hidden class="brand__mark" viewBox="0 0 30 30" fill="#141614"><rect x="0" y="2" width="30" height="7"/><rect x="0" y="11.5" width="20" height="7"/><rect x="0" y="21" width="30" height="7"/></svg>
+        <span class="brand__name">SETPOINT</span><span class="brand__reg">®</span>
+      </a>
+      <nav class="nav" aria-label="Головне меню">
+        {%- for page, label in menu %}
+        <a href="{{ url_for('pages.show', page=page) }}"{% if page == section %} class="is-active" aria-current="page"{% endif %}>{{ label }}</a>
+        {%- endfor %}
+      </nav>
+      <div class="shop">
+        <button class="icon-btn" type="button" data-search aria-label="Пошук">
+          <img data-icon class="" src="{{ url_for('static', filename='img/icon-search.svg') }}" width="19" height="19" alt="" onerror="this.nextElementSibling.removeAttribute(&quot;hidden&quot;);this.remove()"><svg hidden width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="#141614" stroke-width="1.5"><circle cx="7.8" cy="7.8" r="6.3"/><path d="M12.5 12.5 18 18" stroke-linecap="round"/></svg>
+        </button>
+        <a class="icon-btn user-btn" href="{{ url_for('pages.show', page='account') }}" data-user-link aria-label="Увійти або зареєструватися" title="Увійти або зареєструватися">
+          <svg width="20" height="21" viewBox="0 0 20 21" fill="none" stroke="#141614" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="6" r="4.25"/><path d="M1.75 20c0-4.4 3.7-7.5 8.25-7.5s8.25 3.1 8.25 7.5" stroke-linecap="round"/></svg><span class="user-dot" hidden></span>
+        </a>
+        <button class="icon-btn" type="button" data-open-cart aria-label="Кошик">
+          <img data-icon class="" src="{{ url_for('static', filename='img/icon-bag.svg') }}" width="20" height="22" alt="" onerror="this.nextElementSibling.removeAttribute(&quot;hidden&quot;);this.remove()"><svg hidden width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#141614" stroke-width="1.5"><path d="M1.5 6.5h17l-1 14h-15z"/><path d="M6.5 8.5V5a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+          <span class="cart-label">Кошик (<span data-cart-count>0</span>)</span>
+        </button>
+        <button class="menu-btn" type="button" data-menu aria-label="Меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="search-panel wrap" id="searchPanel">
+      <form action="{{ url_for('pages.show', page='catalog') }}" method="get" role="search" id="searchForm" autocomplete="off">
+        <input type="search" name="q" id="searchInput" placeholder="Пошук товарів: протеїн, креатин, магній…" aria-label="Пошук товарів" aria-controls="searchResults">
+        <button class="btn btn--accent" type="submit">Знайти <span class="arrow">↗</span></button>
+      </form>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </header>

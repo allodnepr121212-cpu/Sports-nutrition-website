@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}SETPOINT — спортивне харчування{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap hero">
+      <div class="hero__text">
+        <p class="eyebrow">Точні формули. Для кожного тренування.</p>
+        <h1>Нічого зайвого.<br>Усе необхідне.</h1>
+        <p>Протеїн, добавки для результату та щоденна підтримка. Продумані формули для тих, хто тренується наполегливо.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="{{ url_for('pages.show', page='catalog') }}">Переглянути весь асортимент <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="media hero__media" data-label="Колекція SETPOINT"><img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Колекція SETPOINT"></div>
+    </section>
+
+    <div class="wrap perks">
+      <span>✓&nbsp;&nbsp;Формули на основі доказів</span>
+      <span>✓&nbsp;&nbsp;Кожна партія перевіряється незалежно</span>
+      <span>✓&nbsp;&nbsp;Повністю відкритий склад</span>
+    </div>
+
+    <section class="wrap section">
+      <div class="section__head">
+        <h2>Основний асортимент</h2>
+        <a href="{{ url_for('pages.show', page='catalog') }}">Усі товари (<span data-count>8</span>) ↗</a>
+      </div>
+      <div class="products" data-products data-limit="4"></div>
+    </section>
+  </main>
+{% endblock %}

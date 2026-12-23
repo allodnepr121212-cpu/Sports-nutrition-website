@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Набори — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap bundle">
+      <div class="media " data-label="Силовий набір SETPOINT"><img src="{{ url_for('static', filename='img/bundle.jpg') }}" alt="Силовий набір SETPOINT"></div>
+      <div class="bundle__info">
+        <p class="eyebrow">Набори / 001 · Менше вагань. Більше дії.</p>
+        <h1>Ваша основа.<br>В одному наборі.</h1>
+        <p class="bundle__lead">Силовий набір поєднує дві найпопулярніші формули та шейкер для щоденного використання. Проста система для стабільного прогресу.</p>
+        <ul class="checklist">
+          <li>Сироватковий ізолят</li>
+          <li>Моногідрат креатину</li>
+          <li>Шейкер</li>
+        </ul>
+        <div class="price-row">
+          <strong>2 999 ₴</strong><s>3 749 ₴</s><span class="badge">Економія 20%</span>
+        </div>
+        <div class="buy-row">
+          <button class="btn btn--dark" type="button" data-buy-bundle>Купити комплект <span class="arrow">↗</span></button>
+          <span>30 днів на повернення коштів</span>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

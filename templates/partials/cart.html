@@ -1,0 +1,45 @@
+{# Кошик, що виїжджає збоку: товари, промокод, оформлення замовлення #}
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Кошик">
+    <div class="cart__head">
+      <h2>Кошик (<span data-cart-count>0</span>)</h2>
+      <button class="cart__close" type="button" data-close-cart aria-label="Закрити">×</button>
+    </div>
+    <div class="cart__body">
+      <p class="cart__ship"><span id="cartShip"></span><span class="cart__bar"><i id="cartBar"></i></span></p>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart__foot">
+      <div class="promo" id="promo">
+        <div class="promo__field" id="promoField">
+          <input id="promoInput" placeholder="Промокод" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Промокод">
+          <button type="button" class="promo__apply" id="promoApply">Застосувати</button>
+        </div>
+        <div class="promo__applied" id="promoApplied" hidden>
+          <span>Промокод <b id="promoCodeText"></b> · −<span id="promoPct"></span>%</span>
+          <button type="button" class="promo__remove" id="promoRemove" aria-label="Прибрати промокод" title="Прибрати промокод">✕</button>
+        </div>
+        <p class="form-msg" id="promoMsg" role="status"></p>
+      </div>
+      <div class="cart__sum" id="cartSumRows" hidden>
+        <div><span>Сума</span><span id="cartSubtotal"></span></div>
+        <div class="cart__discount"><span>Знижка</span><span id="cartDiscount"></span></div>
+      </div>
+      <div class="cart__total"><span>Разом</span><span id="cartTotal">$0</span></div>
+      <form class="checkout" id="checkout" hidden>
+        <input name="name" placeholder="Ім'я та прізвище" required autocomplete="name">
+        <input name="phone" type="tel" placeholder="Телефон" required autocomplete="tel">
+        <input name="email" type="email" placeholder="E-mail" autocomplete="email">
+        <p class="checkout__label">Доставка Новою поштою</p>
+        <div class="city-field" id="cityField">
+          <input name="city" id="cityInput" placeholder="Місто — почніть вводити назву" required autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cityList">
+          <ul class="city-list" id="cityList" role="listbox" hidden></ul>
+        </div>
+        <input name="branch" placeholder="Відділення або поштомат, напр. №12" required>
+        <button class="btn btn--dark" type="submit">Оформити замовлення <span class="arrow">↗</span></button>
+      </form>
+      {# Поза формою: після замовлення форма ховається, а подяка має лишитися #}
+      <p class="form-msg" id="checkoutMsg" role="status"></p>
+    </div>
+  </aside>

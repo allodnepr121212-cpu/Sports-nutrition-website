@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Доставка та повернення — SETPOINT{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="wrap info-page">
+      <div class="info-page__intro">
+        <p class="eyebrow">Підтримка SETPOINT</p>
+        <h1>Доставка та повернення.</h1>
+        <p>Прості умови без дрібного шрифту. Якщо щось незрозуміло — напишіть нам, відповімо протягом робочого дня.</p>
+        <nav class="info-tabs" aria-label="Розділи">
+          <a href="#delivery">Доставка</a><a href="#payment">Оплата</a><a href="#returns">Повернення</a><a href="#tracking">Відстежити замовлення</a><a href="#faq">Часті питання</a>
+        </nav>
+      </div>
+
+      <section class="info-block" id="delivery">
+        <h2>Доставка</h2>
+        <div class="info-cards">
+          <div class="info-card"><span class="principle__num">01</span><h3>Нова пошта</h3><p>У відділення або поштомат — 1–3 дні. Кур’єром до дверей — 1–3 дні.</p><strong>за тарифами перевізника</strong></div>
+          <div class="info-card"><span class="principle__num">02</span><h3>Укрпошта</h3><p>У відділення по всій Україні — 3–5 днів.</p><strong>за тарифами перевізника</strong></div>
+          <div class="info-card info-card--accent"><span class="principle__num">₴</span><h3>Безкоштовно</h3><p>Для всіх замовлень від 3 000 ₴ — будь-яким способом доставки.</p><strong>від 3 000 ₴</strong></div>
+        </div>
+        <ul class="checklist info-list">
+          <li>Замовлення до 15:00 у робочі дні відправляємо того ж дня</li>
+          <li>Номер накладної (ТТН) надсилаємо SMS та на e-mail</li>
+          <li>Кожну посилку пакуємо в коробку із захисним наповнювачем</li>
+          <li>Перевіряйте посилку у відділенні: якщо є пошкодження, складіть акт з оператором</li>
+        </ul>
+      </section>
+
+      <section class="info-block" id="payment">
+        <h2>Оплата</h2>
+        <div class="info-rows">
+          <div><strong>Карткою онлайн</strong><span>Visa, Mastercard, Apple Pay, Google Pay — без комісії</span></div>
+          <div><strong>Накладений платіж</strong><span>Оплата при отриманні; перевізник бере комісію близько 2% + 20 ₴</span></div>
+        </div>
+      </section>
+
+      <section class="info-block" id="returns">
+        <h2>Повернення</h2>
+        <div class="info-rows">
+          <div><strong>30 днів на повернення</strong><span>Нерозпечатаний товар в оригінальній упаковці можна повернути протягом 30 днів з дня отримання.</span></div>
+          <div><strong>Брак або пошкодження</strong><span>Якщо товар прийшов пошкодженим чи з браком — замінимо або повернемо гроші, доставку оплачуємо ми.</span></div>
+          <div><strong>Гроші на картку</strong><span>Повертаємо кошти протягом 3–5 робочих днів після того, як отримаємо посилку.</span></div>
+        </div>
+        <h3 class="info-sub">Як повернути товар</h3>
+        <ol class="steps">
+          <li><span>1</span><p>Напишіть на <a href="mailto:hello@setpointnutrition.com">hello@setpointnutrition.com</a> або зателефонуйте: номер замовлення та причина.</p></li>
+          <li><span>2</span><p>Ми надішлемо адресу та номер повернення.</p></li>
+          <li><span>3</span><p>Відправте товар Новою поштою — і отримайте гроші протягом 3–5 робочих днів.</p></li>
+        </ol>
+      </section>
+
+      <section class="info-block" id="tracking">
+        <h2>Відстежити замовлення</h2>
+        <form class="track-form" id="trackForm">
+          <input name="id" placeholder="Номер замовлення, напр. 12" required inputmode="numeric">
+          <input name="phone" type="tel" placeholder="Телефон, вказаний у замовленні" required>
+          <button class="btn btn--accent" type="submit">Перевірити <span class="arrow">↗</span></button>
+        </form>
+        <p class="form-msg" id="trackMsg" role="status"></p>
+        <p class="muted info-note">Після відправки посилку також можна відстежити за номером ТТН на сайті <a href="https://novaposhta.ua/tracking" target="_blank" rel="noopener">Нової пошти ↗</a>.</p>
+      </section>
+
+      <section class="info-block" id="faq">
+        <h2>Часті питання</h2>
+        <div class="faq">
+          <details><summary>Скільки коштує доставка?</summary><p>За тарифами перевізника (зазвичай 70–120 ₴ у відділення). Для замовлень від 3 000 ₴ — безкоштовно.</p></details>
+          <details><summary>Коли відправите моє замовлення?</summary><p>Замовлення, оформлені до 15:00 у робочі дні, відправляємо того ж дня. Пізніші — наступного робочого дня.</p></details>
+          <details><summary>Чи можна змінити або скасувати замовлення?</summary><p>Так, поки його не відправлено. Напишіть або зателефонуйте нам якомога швидше з номером замовлення.</p></details>
+          <details><summary>Чи оригінальна продукція?</summary><p>Так. Кожна партія проходить незалежну лабораторну перевірку, звіт можна запросити за номером партії на упаковці.</p></details>
+          <details><summary>Як зберігати добавки?</summary><p>У сухому прохолодному місці, щільно закритими, подалі від прямого сонця. Термін придатності вказано на упаковці.</p></details>
+          <details><summary>Що робити, якщо посилка пошкоджена?</summary><p>Не забирайте її: попросіть оператора скласти акт про пошкодження і напишіть нам — відправимо нову за наш рахунок.</p></details>
+        </div>
+      </section>
+    </section>
+  </main>
+{% endblock %}

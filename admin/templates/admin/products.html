@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% block title %}Товари{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Товари <small>{{ products|length }}{% if products|length != total %} з {{ total }}{% endif %}</small></h1>
+  <a class="btn btn--accent" href="{{ url_for('admin.product_new') }}">Додати товар</a>
+</div>
+
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Назва, бренд, смак або SKU" aria-label="Пошук">
+  <select name="category" aria-label="Категорія">
+    <option value="">Усі категорії</option>
+    {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if c.id == category }}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <select name="status" aria-label="Стан">
+    {% for value, label in [('', 'Будь-який стан'), ('active', 'На вітрині'), ('hidden', 'Приховані'), ('out', 'Немає в наявності')] %}
+    <option value="{{ value }}" {{ 'selected' if value == status }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Знайти</button>
+  {% if q or category or status %}<a class="link" href="{{ url_for('admin.product_list') }}">Скинути</a>{% endif %}
+</form>
+
+{% if products %}
+<table class="list">
+  <thead><tr><th></th><th>Товар</th><th>Категорія</th><th>Ціна</th><th>Варіанти</th><th>Залишок</th><th>Стан</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr class="{{ 'is-hidden' if not p.is_active }}">
+      <td class="thumb">{% if p.image %}<img src="/{{ p.image }}" alt="" width="52" height="52" loading="lazy">{% endif %}</td>
+      <td class="name"><a href="{{ url_for('admin.product_edit', product_id=p.id) }}">{{ p.name }}</a><small>{{ p.brand or '' }}</small></td>
+      <td data-label="Категорія">{{ p.category or 'без категорії' }}</td>
+      <td data-label="Ціна" class="nowrap">{{ p.price|money }}{% if p.old_price %} <s>{{ p.old_price|money }}</s>{% endif %}</td>
+      <td data-label="Варіанти">{{ p.variants }}</td>
+      <td data-label="Залишок">{% if p.counted %}{{ p.stock }}{% else %}<span class="muted">без обліку</span>{% endif %}</td>
+      <td data-label="Стан">
+        {% if not p.is_active %}<span class="tag tag--off">Приховано</span>
+        {% elif not p.in_stock %}<span class="tag tag--out">Немає в наявності</span>
+        {% else %}<span class="tag tag--on">На вітрині</span>{% endif %}
+      </td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('admin.product_visibility', product_id=p.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="active" value="{{ 0 if p.is_active else 1 }}">
+          <button class="link" aria-label="{{ 'Приховати' if p.is_active else 'Показати' }}: {{ p.name }}">{{ 'Приховати' if p.is_active else 'Показати' }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">За цими умовами товарів немає.</p>
+{% endif %}
+{% endblock %}
