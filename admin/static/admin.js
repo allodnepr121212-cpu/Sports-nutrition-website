@@ -1,4 +1,3 @@
-/* Форма товару: рядки варіантів і попередній перегляд фото */
 (() => {
   const body = document.querySelector("#variants");
   const template = document.querySelector("#variantTemplate");
