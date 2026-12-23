@@ -1,4 +1,4 @@
-"""Створює адміністратора SETPOINT. Запуск: python create_admin.py"""
+"""Створює адміністратора SETPOINT."""
 
 import getpass
 import sys
