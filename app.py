@@ -1,11 +1,9 @@
 """
 SETPOINT — сайт спортивного харчування на Flask.
-
-Встановлення (один раз):  pip install -r requirements.txt
 Запуск:                   python app.py
 Сайт:                     http://localhost:8000
-Замовлення:               http://localhost:8000/api/orders  (після входу в адмінку)
-Адмінка:                  http://localhost:8000/admin  (перший адмін: python create_admin.py)
+Замовлення:               http://localhost:8000/api/orders 
+Адмінка:                  http://localhost:8000/admin  
 """
 
 import os
