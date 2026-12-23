@@ -1,7 +1,3 @@
-Папка сайту для статичних файлів називається public, тому фото лежать у
-public/static/uploads/products і відкриваються за адресою /static/uploads/products/...
-"""
-
 import os
 import uuid
 
